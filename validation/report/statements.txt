@@ -1,0 +1,132 @@
+def Zara.inside : {ι α : Type} → Finset ι → Finset α → (ι → Finset α) → Prop :=
+fun {ι α} I U B => ∀ i ∈ I, B i ⊆ U
+def Zara.support : {ι α : Type} → Finset α → (ι → Finset α) → Finset ι → Finset α :=
+fun {ι α} U B A => {x ∈ U | ∀ i ∈ A, x ∈ B i}
+def Zara.avoids : {ι α : Type} → Finset ι → Finset α → (ι → Finset α) → ℕ → ℕ → Prop :=
+fun {ι α} I U B t s => ∀ A ∈ Finset.powersetCard t I, (Zara.support U B A).card < s
+def Zara.mass : {ι α : Type} → Finset ι → (ι → Finset α) → ℝ :=
+fun {ι α} I B => ∑ i ∈ I, ↑(B i).card
+def Zara.Leading : ℕ → ℕ → ℝ → Prop :=
+fun t s lam =>
+  ∀ (C : ℝ),
+    lam ^ (↑t)⁻¹ < C →
+      ∃ K,
+        1 ≤ K ∧
+          ∀ {ι α : Type} (I : Finset ι) (U : Finset α) (B : ι → Finset α),
+            K ^ t ≤ ↑U.card →
+              K * ↑U.card ^ (1 - (↑t)⁻¹) ≤ ↑I.card →
+                Zara.inside I U B → Zara.avoids I U B t s → Zara.mass I B ≤ C * ↑I.card * ↑U.card ^ (1 - (↑t)⁻¹)
+def Zara.Ordinary : ℕ → ℕ → ℝ → Prop :=
+fun t s lam =>
+  ∀ (C : ℝ),
+    lam ^ (↑t)⁻¹ < C →
+      ∃ n₀,
+        ∀ {V : Type} [inst : Fintype V] (G : SimpleGraph V),
+          n₀ ≤ Fintype.card V →
+            ¬(completeBipartiteGraph (Fin t) (Fin s)).IsContained G →
+              ↑G.edgeFinset.card ≤ C / 2 * ↑(Fintype.card V) ^ (2 - (↑t)⁻¹)
+def Zara.Spectral : ℕ → ℕ → ℝ → Prop :=
+fun t s lam =>
+  ∀ (C : ℝ),
+    lam ^ (↑t)⁻¹ < C →
+      ∃ n₀,
+        ∀ {V : Type} [inst : Fintype V] (G : SimpleGraph V),
+          n₀ ≤ Fintype.card V →
+            ¬(completeBipartiteGraph (Fin t) (Fin s)).IsContained G →
+              spectralRadius ℂ (SimpleGraph.adjMatrix ℂ G) ≤ ENNReal.ofReal (C * ↑(Fintype.card V) ^ (1 - (↑t)⁻¹))
+def Zara.radical : ℕ → ℕ → ℝ :=
+fun t s => ↑(s - t + 3) - √↑(s - t + 3)
+def Zara.gridIndex : ℕ → ℕ :=
+fun L => ⌊(√↑L - 1) ^ 2⌋₊
+def Zara.gridCubic : ℝ → ℝ → ℝ → ℝ :=
+fun L g x => x ^ 3 - (L + 2 * g - 2) * x ^ 2 + g * (g + 2 * L - 1) * x - L * g * (g + 1)
+Zara.zarankiewicz {t s : ℕ} (ht : 4 ≤ t) (hs : t + 2 ≤ s) : Zara.Leading t s (Zara.radical t s)
+Zara.strict_improvement {t s : ℕ} (ht : 4 ≤ t) (hs : t + 2 ≤ s) : Zara.radical t s ^ (↑t)⁻¹ < ↑(s - t + 1) ^ (↑t)⁻¹
+Zara.turan {t s : ℕ} (ht : 4 ≤ t) (hs : t + 2 ≤ s) : Zara.Ordinary t s (Zara.radical t s)
+Zara.spectral {t s : ℕ} (ht : 4 ≤ t) (hs : t + 2 ≤ s) : Zara.Spectral t s (Zara.radical t s)
+Zara.integer_refinement {t s : ℕ} (ht : 4 ≤ t) (hs : t + 2 ≤ s) :
+  ∃ x,
+    0 < x ∧
+      Zara.gridCubic (↑(s - t + 3)) (↑(Zara.gridIndex (s - t + 3))) x = 0 ∧
+        (∀ (y : ℝ), Zara.gridCubic (↑(s - t + 3)) (↑(Zara.gridIndex (s - t + 3))) y = 0 → y ≤ x) ∧
+          x ≤ Zara.radical t s ∧
+            ((¬∃ k, ↑k = (√↑(s - t + 3) - 1) ^ 2) → x < Zara.radical t s) ∧
+              Zara.Leading t s x ∧ Zara.Ordinary t s x ∧ Zara.Spectral t s x
+Zara.grid_root_eq_radical {L g : ℕ} {x : ℝ} (hroot : Zara.gridCubic (↑L) (↑g) x = 0)
+  (hA : 0 < 3 * x - (↑L + 2 * ↑g - 2)) (hB : 0 < 3 * x ^ 2 - 2 * (↑L + 2 * ↑g - 2) * x + ↑g * (↑g + 2 * ↑L - 1))
+  (hbound : x ≤ ↑L - √↑L) (hg : ↑g = (√↑L - 1) ^ 2) : x = ↑L - √↑L
+Zara.four_seven_all :
+  have x := 3518392309 / 1000000000;
+  Zara.Leading 4 7 x ∧ Zara.Ordinary 4 7 x ∧ Zara.Spectral 4 7 x ∧ x ^ (↑4)⁻¹ < 1369576 / 1000000
+def Zara.overlap : {ι α : Type} → Finset ι → (ι → Finset α) → ℕ → Prop :=
+fun {ι α} I B L => ∀ i ∈ I, ∀ j ∈ I, i ≠ j → (B i ∩ B j).card ≤ L
+def Zara.cA : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun L z x p => 3 * x - L - 2 * z + 3 * (1 - 2 * p) ^ 2
+def Zara.cB : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun L z x p =>
+  (x - z) * (3 * x - 2 * L - z) + 3 * x * (1 - p) ^ 2 - 2 * (1 - 3 * p + 3 * p ^ 2) ^ 2 +
+    Zara.cA L z x p * (1 - 2 * p) ^ 2
+def Zara.cC : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun L z x p => (x - L) * (x - z) ^ 2 + (Zara.cA L z x p - 2 * (1 - 2 * p) ^ 2) * x * (1 - p) ^ 2
+def Zara.CubicAt : ℕ → ℝ → ℝ → Prop :=
+fun L z q =>
+  ∀ {ι α : Type} (I : Finset ι) (U : Finset α) (B : ι → Finset α) (w : ℕ),
+    Zara.inside I U B →
+      Zara.overlap I B L →
+        0 < U.card →
+          (∀ i ∈ I, (B i).card = w) →
+            z ≤ ↑w →
+              L ≤ w →
+                have p := ↑w / ↑U.card;
+                have x := ↑w ^ 2 / ↑U.card;
+                0 ≤ Zara.cA (↑L) z x p → q ≤ Zara.cB (↑L) z x p → (Zara.cC (↑L) z x p - q * (x - ↑L)) * ↑I.card ≤ ↑w ^ 3
+def Zara.Heavy : ℕ → ℕ → ℝ → Prop :=
+fun r L lam =>
+  ∀ (c : ℝ),
+    0 < c →
+      lam < c ^ 2 →
+        ∃ K,
+          0 < K ∧
+            ∃ M₀,
+              ∀ {ι α : Type} (I : Finset ι) (U : Finset α) (B : ι → Finset α),
+                M₀ ≤ U.card →
+                  Zara.inside I U B →
+                    Zara.overlap I B (L + r) → (∀ i ∈ I, c * √↑U.card ≤ ↑(B i).card) → ↑I.card ≤ K * √↑U.card ^ (r + 3)
+def Zara.LocalBound : ℕ → ℕ → ℝ → Prop :=
+fun r L lam =>
+  ∀ (c : ℝ),
+    0 < c →
+      lam < c ^ 2 →
+        ∃ H,
+          0 < H ∧
+            ∀ {ι α : Type} (I : Finset ι) (U : Finset α) (B : ι → Finset α),
+              Zara.inside I U B →
+                Zara.overlap I B (L + r) → Zara.mass I B ≤ c * ↑I.card * √↑U.card + H * (↑I.card + √↑U.card ^ (r + 4))
+def Zara.Tangent : {ι α : Type} → Finset ι → Finset α → (ι → Finset α) → ℕ → ℝ → ℝ → Prop :=
+fun {ι α} I U B t N c =>
+  ∀ A ∈ Finset.powersetCard (t - 2) I,
+    have Y := Zara.support U B A;
+    (2 * N * Zara.mass (I \ A) fun i => B i ∩ Y) ≤ ↑I.card * (c * ↑Y.card + c ^ (t - 1) * N ^ 2)
+def Zara.Transfer : Prop :=
+∀ {ι α : Type} (I : Finset ι) (U : Finset α) (B : ι → Finset α) (t : ℕ) (N c : ℝ),
+  4 ≤ t →
+    t ≤ I.card →
+      0 < N →
+        ↑U.card = N ^ t →
+          0 < c → Zara.inside I U B → Zara.Tangent I U B t N c → Zara.mass I B ≤ (c * ↑I.card / N + ↑(t - 2)) * ↑U.card
+Zara.cubic_at_grid (L g : ℕ) : Zara.CubicAt L (↑g + 1 / 2) (1 / 4)
+Zara.band_at {L : ℕ} {z q lam : ℝ} (h : Zara.CubicAt L z q) (hpositive : Zara.PositiveAt L z q lam) : Zara.Heavy 0 L lam
+Zara.lift_local (r L : ℕ) (lam : ℝ) (hlam : 0 < lam) (h : Zara.Heavy 0 L lam) : Zara.LocalBound r L lam
+Zara.all_tangents {t s r L : ℕ} {lam c : ℝ} (ht : t = r + 4) (hs : s = L + r + 1) (hlam : 0 < lam) (hc : 0 < c)
+  (hgap : lam < c ^ t) (hlocal : Zara.LocalBound r L lam) (hcrude : Zara.Crude) :
+  ∃ K,
+    1 ≤ K ∧
+      ∀ (N : ℝ),
+        K ≤ N →
+          ∀ {ι α : Type} (I : Finset ι) (U : Finset α) (B : ι → Finset α),
+            K * N ^ (t - 1) ≤ ↑I.card → Zara.avoids I U B t s → Zara.Tangent I U B t N c
+Zara.transfer : Zara.Transfer
+Zara.from_heavy {r L t s : ℕ} {lam : ℝ} (ht : t = r + 4) (hs : s = L + r + 1) (hlam : 0 < lam)
+  (hheavy : Zara.Heavy 0 L lam) : Zara.Leading t s lam
+Zara.spectral_of_leading {t s : ℕ} {lam : ℝ} (ht : 4 ≤ t) (hs : 2 ≤ s) (hl : 0 < lam) (hlb : Zara.Leading t s lam) :
+  Zara.Spectral t s lam

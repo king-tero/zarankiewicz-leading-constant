@@ -1,0 +1,10 @@
+s  Furedi   Charlier  integer
+6 1.316074 1.289383 1.275961
+7 1.414214 1.372691 1.369576
+8 1.495349 1.444536 1.439002
+9 1.565085 1.508015 1.503296
+10 1.626577 1.565085 1.565085
+Cubic at s=7: root, signs, coefficients and dual weights OK
+Quintics at s=9,10: roots, signs, expansions, coefficients and dual weights OK
+1764 shifted cubic identities OK
+Local obstructions at t=3 through s=200 and at s=t,t+1 through t=40 OK

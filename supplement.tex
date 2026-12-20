@@ -1,0 +1,237 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[left=25mm,right=25mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Formal proofs of the leading constants in the Zarankiewicz problem},
+ pdfauthor={Bernardo Quintero},
+ pdfsubject={Lean supplement to Improving the leading constant in the Zarankiewicz problem},
+ pdfkeywords={Lean, Zarankiewicz, spectral radius, Charlier polynomials, extremal graph theory}}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.5em}
+\title{\bfseries Formal proofs of the leading constants\\in the Zarankiewicz problem}
+\author{Bernardo Quintero\\[-1pt]\small\href{mailto:bernardo.quintero@gmail.com}{bernardo.quintero@gmail.com}}
+\date{}
+\begin{document}
+\begingroup
+\let\newpage\relax
+\vspace*{-2.4em}
+\maketitle
+\endgroup
+\vspace{-2em}
+
+\noindent The leading coefficients in \emph{Improving the leading constant
+in the Zarankiewicz problem} admit a second proof. The article keeps
+track of the excess in each row to control the error term. Here
+we allow a fixed margin in the coefficient. This lets us trim
+the rows to one size and handle the spectral estimate by a separate
+argument. The proof below follows the Lean formalization.
+
+\section{What the formal statements say}
+
+Fix integers $t\ge4$ and $s\ge t+2$. Write $L=s-t+3$ and let $x>0$ be
+either $L-\sqrt L$ or the largest real root of
+\[
+ u^3-(L+2g-2)u^2+g(g+2L-1)u-Lg(g+1),\qquad
+ g=\lfloor(\sqrt L-1)^2\rfloor .
+\]
+For every real $C>x^{1/t}$ the following hold.
+\begin{itemize}
+\item There is a real $K\ge1$ such that, if $n\ge K^t$ and
+$m\ge K n^{1-1/t}$, every zero-one matrix on $m$ rows and $n$ columns
+avoiding a $t$ by $s$ all-one submatrix has at most $Cmn^{1-1/t}$ ones.
+\item For all sufficiently large $n$, every simple $n$-vertex graph
+containing no $K_{t,s}$ has at most $(C/2)n^{2-1/t}$ edges and
+adjacency spectral radius at most $Cn^{1-1/t}$.
+\end{itemize}
+The Lean definitions are \lean{Zara.Leading}, \lean{Zara.Ordinary}
+and \lean{Zara.Spectral}. A matrix consists of a finite row set $I$,
+a finite column set $U$ and a map sending each row $i$ to a subset
+$B_i$ of $U$. Rows may repeat. The avoidance condition tests every
+$t$-subset of $I$ and counts the columns common to all its rows.
+In a graph the forbidden copy is a subgraph, possibly with extra
+edges on its vertices. The spectral radius is taken over $\mathbb C$.
+
+The main entry points in the namespace \lean{Zara} are
+\lean{zarankiewicz}, \lean{turan}, \lean{spectral},
+\lean{strict_improvement} and \lean{integer_refinement}.
+The fourth proves $(L-\sqrt L)^{1/t}<(s-t+1)^{1/t}$.
+The last gives the largest root and all three conclusions, with
+strict improvement over $L-\sqrt L$ whenever $(\sqrt L-1)^2$
+is nonintegral. For integer $L$ this is equivalent to $L$ being
+nonsquare, since a rational square root of an integer is integral.
+For $K_{4,7}$, \lean{four_seven_all} uses the rational upper bound
+$x=3.518392309$ in the three conclusions and proves $x^{1/4}<1.369576$.
+
+The explicit error orders, the general norm inequalities, the
+optimality discussions and the higher-degree results are proved in
+the article. The companion files include the proof export and replay
+instructions.
+
+\section{A proof using rows of equal weight}
+
+We give the mathematical argument in the order of the formal proof.
+Every constant below may depend on $t,s$ and a fixed positive gap
+above the proposed coefficient.
+
+\paragraph{The local calculation.}
+Let $b$ sets of size $w$ on $M$ points meet pairwise in at most $L$
+points. Use $p=w/M$, $y=w^2/M$ and the polynomial
+\[
+ F(u)=(u-L)((u-z)^2-q),\qquad
+ (z,q)=((\sqrt L-1)^2,0)\ \text{or}\ (g+1/2,1/4).
+\]
+In each case $F$ is nonpositive on the integers from $0$ through $L$.
+
+For a pair of sets let $u$ be their intersection
+size and $v_j$ the product of the two centred indicators at point $j$.
+Write $S_k=\sum_j v_j^k$. Direct expansion gives
+\begin{align*}
+ S_1&=u-y,\\
+ S_2&=(1-2p)^2 S_1+y(1-p)^2,\\
+ S_3&=(1-3p+3p^2)^2 S_1+y(1-p)^2(1-2p)^2.
+\end{align*}
+As matrices on pairs of rows,
+$K_1=S_1$, $K_2=S_1^2-S_2$ and $K_3=S_1^3-3S_1S_2+2S_3$
+are Gram matrices. The powers here are entrywise. Their entries
+sum products over ordered tuples of distinct points.
+
+Express $F(u)$ as $K_3+A K_2+B K_1+H$ with scalar coefficients
+depending polynomially on $p,y$. At $p=0$ these are, in order,
+$P''(y)/2,P'(y),P(y)$, where $P(y)$ is the Poisson expectation of
+$F$ at mean $y$. At $x$ we have $P(x)=0$ and $P'(x),P''(x)>0$.
+For the integer case the formal proof uses the negative value at the
+inflection point together with
+\[
+ P(L-\sqrt L)=\sqrt L\, (z_0-g)(g+1-z_0),\qquad
+ z_0=(\sqrt L-1)^2.
+\]
+Positivity to the right follows by the cubic Taylor formula.
+
+Fix $a>\sqrt x$ and take $w=\lfloor a\sqrt M\rfloor$.
+As $M$ grows, $p\to0$ and $y\to a^2$. For all sufficiently
+large $M$ we have $A,B\ge0$, the constant term $H$ is bounded
+away from zero and $w\ge\max\{z,L\}$. In particular $F(w)\le w^3$.
+Summing $F$ over ordered pairs, the Gram matrices give a lower
+bound $b^2H$. Only diagonal terms can be positive, so
+$b^2H\le b w^3$. Trimming the sets of size at least $a\sqrt M$
+to size $w$ now bounds their number by $O(M^{3/2})$.
+
+\paragraph{Allowing larger intersections.}
+For each fixed $j\ge0$, the cap $L+j$ gives
+$O(M^{(3+j)/2})$ large rows for sufficiently large $M$.
+For the induction step, choose $\sqrt x<a'<a$. From all large
+rows containing a fixed point delete that point, keeping the
+same $M$-point ground set. The cap drops by one, and
+$a\sqrt M-1\ge a'\sqrt M$ for large $M$. Summing the induction
+bound over the $M$ choices of point counts each large row at
+least $a\sqrt M$ times. This gives the stated power of $M$.
+For $j=t-4$ the cap is $s-1$. The whole family of $b$ sets now
+has total size at most
+\[
+ a b\sqrt M+O(b+M^{t/2}).
+\]
+The $b'$ large rows have total size at most
+$M+b'\sqrt{(s-1)M}$ by Cauchy's inequality on column totals.
+Bounded $M$ costs $O(b)$.
+
+\section{The transfer by binomial moments}
+
+Write $N=n^{1/t}$ and $r=t-2$. Take
+$x^{1/t}<c<C$ and $\sqrt x<a<c^{t/2}$. For a choice of $r$ rows
+let $M$ be the size of their common support and $e$ the number of
+ones on it in the remaining rows. Any two remaining rows meet
+there in at most $s-1$ columns, since a larger intersection would
+complete the forbidden rectangle. For large $N$ and $m/N^{t-1}$,
+\begin{equation}\label{tang}
+ 2N e\le m\big(c M+c^{t-1}N^2\big).
+\end{equation}
+When $\sqrt M\le WN$ for fixed $W$, use the local estimate
+and $2Na\sqrt M\le c M+(a^2/c)N^2$. The gap
+$c^{t-1}-a^2/c>0$ absorbs the error. When $\sqrt M>WN$ use
+$e\le M+m\sqrt{(s-1)M}$, taking $W=4\sqrt{s-1}/c$.
+
+Let $d_i$ be the column sums. Summing $M$ counts
+$S=\sum_i\binom{d_i}r$, and summing $e$ counts
+$T=\sum_i(d_i-r)\binom{d_i}r$. If the average column
+sum is at least $D+r$ for $D>0$, then $r!S\ge nD^r$.
+To see this, the weights $(d_i)_k$ are nondecreasing in $d_i$.
+For $0\le k\le r$, the weighted mean of $d_i-k$ is therefore at
+least $n^{-1}\sum_i d_i-k\ge D+r-k\ge D$. Starting at $k=0$
+gives $\sum_i(d_i)_k\ge nD^k$ by induction up to $k=r$.
+
+Now take $D=cm/N$ and suppose that the average strictly exceeds
+$D+r$. The step at $k=r$ then gives $T>DS$.
+Summing \eqref{tang} gives
+\[
+ 2NDS < m\left(cS+c^{t-1}N^2\binom mr\right),
+ \qquad
+ cmS < mc^{t-1}N^2\binom mr .
+\]
+This contradicts $r!S\ge nD^r$, since $n=N^{r+2}$ and
+$r!\binom mr\le m^r$. Thus there are at most $(cm/N+r)n$ ones.
+Enlarging the lower bound on $m/N^{t-1}$ absorbs the last term
+into the gap $C-c$. For the adjacency matrix, a forbidden rectangle
+would have disjoint row and column labels because of the zero
+diagonal. The sum of all entries counts edges twice.
+
+\section{The spectral estimate via exceptional degrees}
+
+This part uses just the leading rectangular bound and elementary
+degree estimates. Put $D=n^{1-1/t}$ in this section and fix
+$x^{1/t}<c<C$. Let $E$ consist of vertices of degree greater than
+$cD$. Restrict the adjacency matrix to the rows in $E$, keeping
+every column. Since $c>x^{1/t}$, we may use the rectangular bound
+with coefficient $c$ itself. For large $n$, if $|E|\ge KD>0$
+then the bound gives at most $c|E|D$ ones. Summing the strict
+degree inequality over this nonempty set gives more. Thus $|E|<KD$.
+
+Let $r$ be the modulus of a complex eigenvalue. Taking absolute
+values of the eigenvector entries and normalizing their sum gives
+weights $u_i\ge0$ with $\sum_i u_i=1$ and
+\[
+ r u_i\le\sum_{j\sim i} u_j.
+\]
+Suppose $r>CD$. Then $\max_i u_i\le1/r$ and
+$r\le\sum_i d_i u_i$, where $d_i$ is the vertex degree.
+
+We use two consequences of the count of common neighbours.
+For any set $I$ of rows and any nonempty set of $m'$ columns,
+write $\bar d$ for the average column sum in this rectangle.
+The binomial moment estimate of the previous section at order
+$t$ gives
+\[
+ m'(\bar d-t)_+^t
+ \le t!\sum_j\binom{d_j(I)}t\le (s-1)|I|^t ,
+\]
+where $d_j(I)$ counts neighbours in $I$.
+\begin{itemize}
+\item Fix $\delta=C(C-c)/(8s)>0$. The set $B$ of vertices with
+$d_j(E)>2\delta D$ has size at most $s(K/\delta)^t$ when
+$\delta D\ge t$. For nonempty $B$ apply the displayed inequality to $E$ and $B$.
+\item The set $H$ of vertices with $d_i\ge 2sD$ has
+$\sum_{i\in H}d_i\le 2tn$. Indeed, a larger sum would give
+$\bar d>2t$ on all $n$ columns of the rows in $H$, whence
+$\bar d-t>\bar d/2\ge s|H|/n^{1/t}$, a contradiction.
+\end{itemize}
+Interchanging sums and then separating $B$ gives
+\[
+ r\sum_{i\in E}u_i\le\sum_j d_j(E)u_j
+ \le 2\delta D+|B||E|/r\le3\delta D
+\]
+for all sufficiently large $n$. Splitting the weighted degree sum
+into vertices outside $E$, vertices in $E\setminus H$, and the
+remaining high degrees, we obtain
+\[
+ r^2\le cDr+6s\delta D^2+2tn .
+\]
+By our choice of $\delta$ and since $n=o(D^2)$, the right hand side
+is at most $cDr+C(C-c)D^2$, contradicting $r>CD$. This proves
+the bound for the complex spectral radius.
+
+\medskip
+\noindent The author used AI in the research, Lean formalization, verification and writing of this work.
+\end{document}

@@ -1,0 +1,962 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[left=27mm,right=27mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Improving the leading constant in the Zarankiewicz problem},
+ pdfauthor={Bernardo Quintero},
+ pdfsubject={Extremal and spectral bounds for complete bipartite graphs},
+ pdfkeywords={Zarankiewicz, Turan number, Charlier polynomials, spectral radius, constant-weight codes}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\title{\bfseries Improving the leading constant\\in the Zarankiewicz problem}
+\author{Bernardo Quintero\\[-1pt]\small\href{mailto:bernardo.quintero@gmail.com}{bernardo.quintero@gmail.com}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.3em}
+\begin{abstract}
+How many ones can a square zero-one matrix contain if no $t$ rows
+have $s$ common ones? F\"uredi asked whether his upper bound is
+asymptotically sharp. We give a negative answer for every fixed
+$t\ge4$ and $s\ge t+2$. With $L=s-t+3$, we reduce the coefficient
+of $n^{2-1/t}$ from $(L-2)^{1/t}$ to $(L-\sqrt L)^{1/t}$.
+The same improvement holds for the spectral radius of graphs
+without $K_{t,s}$. The proof fixes all but two of the forbidden
+rows and studies intersections on their common support. Centring
+each remaining row at its own mean lets us apply a polynomial
+bound even when the rows have different sizes.
+\end{abstract}
+
+\section{Introduction}
+
+A single column can contain a one in every row of a large
+matrix. The Zarankiewicz problem asks how often many rows can
+be dense at once without sharing too many ones.
+Write $z(m,n;t,s)$ for the maximum number of ones in an $m$ by $n$
+zero-one matrix with no all-one submatrix on $t$ distinct rows
+and $s$ distinct columns. The order of both pairs of parameters
+matters. Throughout, matrix dimensions and forbidden sizes are
+positive integers. Graphs are finite and simple, with at least
+two vertices. Constants in error terms may depend on $t,s$ and
+on fixed polynomials and norm parameters, independently of $m,n$.
+
+Counting $t$-sets of rows in the support of each column gives
+the classical bound of K\H{o}v\'ari, S\'os and Tur\'an \cite{KST},
+\[
+ z(m,n;t,s)\le (s-1)^{1/t}m n^{1-1/t}+(t-1)n.
+\]
+For $s\ge t$, F\"uredi \cite[Theorem~2]{Fur} obtained
+\begin{equation}\label{eq:furedi}
+ z(m,n;t,s)\le (s-t+1)^{1/t}m n^{1-1/t}
+                    +t m+t n^{2-2/t}.
+\end{equation}
+Here we transpose his matrix. His size conditions are $m\ge t$
+and $n\ge s$, and the bound holds trivially for smaller dimensions.
+F\"uredi observed that the leading term is sharp for square
+matrices when $t=2$ or $s=t=3$. He asked whether this extends
+to other pairs. Our first theorem rules out sharpness throughout
+the following range.
+
+\begin{theorem}\label{thm:main}
+For fixed $t\ge4$ and $s\ge t+2$, put
+\[
+ a=s-t+1,\qquad L=a+2,\qquad c=(L-\sqrt L)^{1/t}.
+\]
+Then
+\begin{equation}\label{eq:rect}
+ z(m,n;t,s)\le c m n^{1-1/t}
+   +O_{t,s}\big(m n^{1-2/t}+n^{2-2/t}\big).
+\end{equation}
+\end{theorem}
+
+Since $L>4$, we have $L-\sqrt L<a$. The error in \eqref{eq:rect}
+is of lower order when both $n$ and $m/n^{1-1/t}$ tend to infinity.
+The term $m n^{1-2/t}$ in this error is larger than the term
+$tm$ in \eqref{eq:furedi}. For square matrices both errors are
+$O_{t,s}(n^{2-2/t})$.
+
+The proof bounds a moment of the column degrees. Passing from
+this moment to an operator norm gives a spectral result.
+Babai and Guiduli \cite{BG} obtained the first spectral analogue
+of the classical bound. We improve the leading coefficient
+$(s-t+1)^{1/t}$ in Nikiforov's estimate \cite[Theorem~1]{Nik}.
+
+\begin{theorem}\label{thm:graph}
+Fix $t\ge4$ and $s\ge t+2$. Set $L=s-t+3$ and $c=(L-\sqrt L)^{1/t}$.
+Every $n$-vertex $K_{t,s}$-free graph $G$ has adjacency spectral radius
+\begin{equation}\label{eq:spec}
+ \rho(G)\le c n^{1-1/t}+O_{t,s}(n^{1-2/t}).
+\end{equation}
+\end{theorem}
+Since the average degree is at most $\rho(G)$, the maximum number
+of edges satisfies
+\begin{equation}\label{eq:ex}
+ \ex(n,K_{t,s})\le \tfrac12 c n^{2-1/t}+O_{t,s}(n^{2-2/t}).
+\end{equation}
+
+The fact that intersection sizes are integers yields a further
+improvement when $L$ is not a square. For $K_{4,7}$ this brings
+the matrix coefficient from F\"uredi's $\sqrt2$ down to less than
+$1.369576$. Proposition~\ref{prop:cubic} gives the exact expression.
+For comparison, the adjacency matrices of the projective norm
+graphs of Alon, R\'onyai and Szab\'o \cite[Corollary~6]{ARS},
+with isolated vertices added as needed, give
+\[
+ z(n,n;t,s)\ge(1-o(1))n^{2-1/t}\qquad\text{for }s>(t-1)!.
+\]
+Thus for $K_{4,7}$ the exponent is sharp and a gap remains
+between the constants. For $K_{4,6}$ even the order of
+$z(n,n;4,6)$ remains open. See F\"uredi and Simonovits \cite{FS}
+for the general background. Recent work of Mubayi \cite{Mub}
+and Person \cite{Per} concerns the diagonal case $s=t$ with $t$
+allowed to grow.
+
+\paragraph{Why intersections help.}
+First take $t=4$. Fix two rows and keep only their $M$ common
+columns. Any two remaining rows, viewed as sets of these columns,
+meet in at most $L=s-1$ points. If all these sets have the same
+size $w$, they form a constant-weight code. This is a natural
+setting for the linear programming method of Delsarte and
+Levenshtein \cite{Del,Lev,AVZ,BN}.
+
+Why should Poisson polynomials enter the question? In a square
+matrix of density about $c n^{-1/4}$, an independent model suggests
+$M\approx c^2\sqrt n$ and $w\approx c^3 n^{1/4}$. In particular
+$w^2/M\approx c^4$. At this scale the intersection of two
+independent uniform $w$-sets has a Poisson limit, as one sees by
+computing its factorial moments. This heuristic suggests the
+polynomial basis. The proof makes no independence assumption.
+
+Put $x=w^2/M$. Centred incidence vectors and their products give
+Gram matrices whose off-diagonal entries approximate the first few
+Charlier polynomials of the intersection size at mean $x$.
+Positivity of the Gram matrices gives a lower bound on the sum of any
+positive combination of these polynomials. For the opposite bound,
+one seeks a combination nonpositive at every possible intersection.
+The cubic
+\[
+              (u-L)\big(u-(\sqrt L-1)^2\big)^2
+\]
+is nonpositive for $u\le L$. At $x=L-\sqrt L$ its constant Charlier
+coefficient vanishes and its other three coefficients are positive.
+Increasing $x$ by a fixed positive amount makes the constant
+coefficient positive too. If there are many more than $M^{3/2}$
+rows, this contribution eventually outweighs the diagonal error.
+
+The difficulty is that each pair of rows of sizes $w_i,w_k$ has
+its own parameter $w_iw_k/M$. Replacing every size by the minimum
+would lose the contribution of the larger rows. Instead, we keep
+a linear term measuring the total excess over the target size.
+The error from separating the two parameters vanishes whenever
+\emph{either} row has the target size. This allows us to absorb
+it into the linear term.
+
+\paragraph{Plan of the paper.}
+Section~\ref{sec:sets} proves the estimate for unequal sizes.
+Section~\ref{sec:transfer} averages it over the first $t-2$ rows
+using a tangent line and passes from column degrees to operator
+norms. Section~\ref{sec:poly} proves the main theorems and
+connects the integer refinement to Kraaijevanger's threshold
+factors \cite{Kra}. The extra property needed here is strict
+positivity in the Charlier basis.
+Section~\ref{sec:higher} constructs higher-degree tests.
+Section~\ref{sec:range} determines exactly when the method
+improves the leading coefficient for square matrices.
+
+\section{A bound for sets of unequal sizes}\label{sec:sets}
+
+We start with a family of sets whose pairwise intersections
+are bounded. The goal is to control their total size.
+We use falling factorials because their Poisson averages are
+particularly simple. For $j\ge0$ write \mbox{$(u)_j=u(u-1)\cdots(u-j+1)$}, with $(u)_0=1$.
+Define monic Charlier polynomials by
+\begin{equation}\label{eq:gf}
+ G_x(u,z)=e^{-xz}(1+z)^u
+ =\sum_{j\ge0}C_j(u;x)\frac{z^j}{j!},
+ \qquad
+ C_j(u;x)=\sum_{\ell=0}^j\binom j\ell(-x)^{j-\ell}(u)_\ell.
+\end{equation}
+For $W$ Poisson of mean $x>0$, taking expectations of $G_x(W,z)$ and
+$G_x(W,z)G_x(W,w)$ gives $1$ and $e^{xzw}$, respectively. In particular
+$\E C_j(W;x)=0$ for $j>0$ and
+$\E C_i(W;x)C_j(W;x)=\one_{i=j}j!x^j$.
+
+We use the following polynomial condition for an integer $B\ge1$ and a
+real $\lambda>0$. There is a fixed polynomial $F$ of degree $d\ge2$
+such that
+\begin{equation}\label{eq:test}
+ F(u)\le0\quad(u=0,1,\ldots,B),\qquad
+ F(u)=\sum_{j=1}^d f_j C_j(u;\lambda),\qquad f_j>0\quad(1\le j\le d).
+\end{equation}
+In particular its constant coefficient in the Charlier basis is zero.
+Strict positivity lets us separate the two row sizes in \eqref{eq:expand}.
+
+We record a comparison that also handles very large sets.
+If $b$ sets on $M$ points have pairwise intersections of size at
+most $B$ and total size $D$, then
+\begin{equation}\label{eq:crude}
+ D^2\le M(D+B b^2),\qquad D\le M+b\sqrt{BM}.
+\end{equation}
+In fact the sum of the squares of the point multiplicities counts
+ordered pairs through a point. The diagonal contributes $D$ and
+the other pairs contribute at most $Bb^2$. Cauchy's inequality
+gives the first estimate, and solving the quadratic gives the
+second. Our aim is to replace $B$ under the square root by
+$\lambda$ when the family is large.
+
+\begin{lemma}\label{lem:sets}
+Let $B\ge1$ be an integer and let $F$ of degree $d\ge2$ satisfy
+\eqref{eq:test} at $\lambda>0$. Let $S_1,\ldots,S_b$ be subsets of $[M]$
+with $|S_i\cap S_k|\le B$ whenever $i\ne k$. Then
+\begin{equation}\label{eq:sets}
+ \sum_i |S_i|\le b\sqrt{\lambda M}
+             +O_{B,F,\lambda}\big(b+M^{(d+1)/2}\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Rows below the target $\sqrt{\lambda M}$ need no attention.
+We first bound the total excess of rows just above the target.
+Trimming larger rows into this range bounds their number.
+The estimate \eqref{eq:crude} then bounds their original contribution.
+We may assume $M$ large, since bounded $M$ costs $O(b)$.
+
+\emph{Centring.} Write $w_i=|S_i|$, $X_{ik}=|S_i\cap S_k|$, and
+$\xi_i(v)=\one_{v\in S_i}-w_i/M$. For $1\le j\le d$ consider the
+positive semidefinite matrix
+\[
+ K_j(i,k)=j![z^j]\prod_{v=1}^M(1+z \xi_i(v)\xi_k(v)).
+\]
+The matrix $K_j$ is the Gram matrix of the row vectors with coordinates
+$\sqrt{j!}\prod_{v\in J}\xi_i(v)$ indexed by the $j$-sets $J\subseteq[M]$.
+
+First consider just the rows
+\[
+ w_i=\sqrt M\,(\sqrt\lambda+e_i),\qquad 0\le e_i\le \varepsilon,
+\]
+where $\varepsilon\in(0,1]$ is a small constant chosen below. Write $b_0$ for their
+number, assumed positive. All constants in this part are uniform for
+$\varepsilon\le1$. Here $K_j(i,i)\le(\sum_v \xi_i(v)^2)^j=O(M^{j/2})$.
+For distinct rows, putting $y_{ik}=w_iw_k/M$, we have
+\begin{equation}\label{eq:kernel}
+ K_j(i,k)=C_j(X_{ik};y_{ik})+O(M^{-1/2}).
+\end{equation}
+To see this, write $a_v=\xi_i(v)\xi_k(v)$ and
+$p_r=\sum_v a_v^r$. Then $p_1=X_{ik}-y_{ik}$ and, for
+$2\le r\le d$, we have $p_r=X_{ik}+O(M^{-1/2})$.
+The $O(1)$ common coordinates contribute $1+O(M^{-1/2})$ each,
+the $O(\sqrt M)$ coordinates in just one set contribute $O(M^{-1})$
+each, and all others contribute $O(M^{-2})$ each.
+Consequently
+\[
+ \log\prod_v(1+za_v)=\sum_{r\ge1}(-1)^{r-1}p_r z^r/r
+\]
+agrees with $X_{ik}\log(1+z)-y_{ik}z$ through degree $d$ up to
+coefficient errors $O(M^{-1/2})$. The first $d$ coefficients after
+exponentiation are fixed polynomials in these bounded coefficients,
+so the errors remain $O(M^{-1/2})$. This gives \eqref{eq:kernel}.
+
+\emph{Separating the row sizes.} The Gram matrix gives control of
+a weighted sum of its entries when the weight of a pair factors as
+a product of two row weights. We therefore need a product approximation
+to each coefficient when we change the Charlier mean from $\lambda$
+to $y_{ik}$. For $0\le j\le d$ let
+\[
+ P_j(\tau)=\sum_{\ell=\max(1,j)}^d
+          \binom\ell j f_\ell \tau^{\ell-j}.
+\]
+The identity $G_\lambda(u,z)=e^{\tau z}G_{\lambda+\tau}(u,z)$ gives
+\[
+ F(u)=\sum_{j=0}^d P_j(\tau)C_j(u;\lambda+\tau).
+\]
+Take $\tau=y_{ik}-\lambda=\sqrt\lambda(e_i+e_k)+e_i e_k$.
+The constant term is at least $f_1\sqrt\lambda(e_i+e_k)$.
+For every $j\ge1$, set $h_j(e)=P_j(\sqrt\lambda e)/\sqrt{f_j}$.
+Then
+\begin{equation}\label{eq:expand}
+ P_j(\tau)=h_j(e_i)h_j(e_k)+O(e_i e_k).
+\end{equation}
+The difference is a polynomial in $e_i,e_k$ vanishing on
+both coordinate axes, since $P_j(0)=f_j>0$. It is therefore divisible
+by $e_i e_k$, and the quotient is bounded on $[0,1]^2$.
+
+For $i\ne k$ the Charlier polynomials in this formula are bounded.
+Using \eqref{eq:kernel} and \eqref{eq:expand}, we have
+\[
+ 0\ge F(X_{ik})\ge f_1\sqrt\lambda(e_i+e_k)
+    +\sum_{j=1}^d h_j(e_i)K_j(i,k)h_j(e_k)
+    -O(M^{-1/2}+e_i e_k).
+\]
+Sum over ordered distinct pairs. Restoring the diagonal makes
+every quadratic form nonnegative. Since the $h_j$ are bounded,
+the terms we restore have total size
+\[
+ \sum_i\left(2f_1\sqrt\lambda\, e_i+
+       \sum_{j=1}^d h_j(e_i)^2 K_j(i,i)\right)
+ =O(b_0M^{d/2}).
+\]
+With $E=\sum_i e_i$, we obtain
+\[
+ 2f_1\sqrt\lambda\, b_0 E
+ \le O\big(E^2+b_0M^{d/2}+b_0^2 M^{-1/2}\big).
+\]
+Since $E^2\le\varepsilon b_0 E$, we can fix $\varepsilon>0$
+sufficiently small and absorb the quadratic error. Thus
+\begin{equation}\label{eq:excess}
+ \sum_i e_i=O(M^{d/2}+b_0 M^{-1/2}).
+\end{equation}
+
+\emph{Larger rows.} Trim each row above this interval
+to size $\lfloor(\sqrt\lambda+\varepsilon/2)\sqrt M\rfloor$.
+For large $M$ their new excesses $e_i$ are at least $\varepsilon/3$.
+If their number is $b_1$, applying \eqref{eq:excess} to these rows alone
+gives $b_1\varepsilon/3\le O(M^{d/2}+b_1 M^{-1/2})$.
+For large $M$ we can absorb the last term, giving $b_1=O(M^{d/2})$.
+By \eqref{eq:crude} the original sizes of these rows sum to at
+most $M+b_1\sqrt{BM}=O(M^{(d+1)/2})$.
+For the other rows it suffices to add $\sqrt M\,E$ to the target
+total $b\sqrt{\lambda M}$. By \eqref{eq:excess} this adds at most
+$O(M^{(d+1)/2}+b)$, as required.
+\end{proof}
+
+\section{From intersections to matrices}\label{sec:transfer}
+
+The number of ones is the first moment of the column degrees,
+up to normalization. Fixing $t-2$ rows first leads instead to
+their $(t-1)$st moment. This stronger estimate is what we need for
+the spectral bound. All norms below use counting measure.
+
+\subsection{The moment of the column degrees}
+
+\begin{theorem}\label{thm:transfer}
+Let $t\ge3$, $s\ge2$, and suppose \eqref{eq:test} holds for $B=s-1$.
+Put $N=n^{1/t}$ and $c=\lambda^{1/t}$. If a zero-one matrix $A$ of
+size $m$ by $n$ avoids the all-one $t$ by $s$ submatrix, then
+\begin{equation}\label{eq:all}
+ \norm{A^\top\one}_{t-1}
+ \le m N^{1/(t-1)}
+ \left(c+O\left(N^{-1}+\frac{N^d}{m}\right)\right).
+\end{equation}
+In particular the number of ones is at most
+\begin{equation}\label{eq:ones}
+   m n^{1-1/t}
+ \left(c+O\left(N^{-1}+\frac{N^d}{m}\right)\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $\delta_j$ for the column degrees. Since $\sum_j(\delta_j)_t\le(s-1)(m)_t$
+and $(\delta_j-t+1)_+^t\le(\delta_j)_t$,
+\begin{equation}\label{eq:trivial}
+ \norm{A^\top\one}_t\le (s-1)^{1/t}m+(t-1)N.
+\end{equation}
+By H\"older this proves \eqref{eq:all} when $m\le N^d$, upon
+enlarging the implicit constant. Assume henceforth that $m\ge N^d$.
+Set $r_j=\delta_j/m$ and $S_\ell=\sum_j r_j^\ell$. Thus
+$S_t=O(1)$, $S_{t-1}=O(N)$ and $S_{t-2}=O(N^2)$.
+
+Draw $t-2$ rows independently and uniformly. When they are distinct,
+let $M$ be the size of their common support and let $\Gamma$ be the number
+of ones in the remaining rows on this support, divided by $m$.
+Set both variables to zero on repetitions. Then
+\begin{equation}\label{eq:anchor}
+ \E M\le S_{t-2},\qquad
+ \E \Gamma=\sum_j\frac{(\delta_j)_{t-1}}{m^{t-1}}
+       \ge S_{t-1}-\binom{t-1}2\frac{S_{t-2}}m.
+\end{equation}
+For the second identity draw one more independent row and require
+all $t-1$ rows to be distinct. The inequality follows by counting
+pairs of equal choices.
+
+Any two remaining rows meet in at most $B$ of the common columns.
+One might try to average Lemma~\ref{lem:sets} directly, but its
+error involves a high moment of $M$. Instead we majorize
+$\sqrt{\lambda M}$ by its tangent at $M=c^{t-2}N^2$. For small
+$M$ the error in the lemma is harmless. For large $M$ even the
+crude estimate \eqref{eq:crude} lies below this line. More precisely,
+\begin{equation}\label{eq:tangent}
+ \Gamma\le \frac12\left(c M/N+c^{t-1}N\right)
+        +O\big(1+N^{d+1}/m\big).
+\end{equation}
+For $M\le \kappa N^2$, with $\kappa$ a large fixed constant,
+Lemma~\ref{lem:sets} suffices, since
+$\sqrt{\lambda M}\le(c M/N+c^{t-1}N)/2$.
+For $M>\kappa N^2$ use \eqref{eq:crude} to get
+$\Gamma\le \sqrt{BM}+M/m$. For sufficiently large $N$ we have
+$1/m\le c/(4N)$, and choosing $\kappa\ge16 B/c^2$ gives
+$\sqrt{BM}\le c M/(4N)$. Bounded $N$ can be absorbed in the error
+in \eqref{eq:tangent} since $\Gamma\le n$.
+
+Put $U=(S_{t-1}/N)^{1/(t-1)}$. H\"older gives
+$S_{t-2}\le N^2 U^{t-2}$. Averaging \eqref{eq:tangent} and using
+\eqref{eq:anchor} yields
+\[
+ U^{t-1}\le \tfrac12(cU^{t-2}+c^{t-1})+
+          O(N^{-1}+N^d/m).
+\]
+For $U\ge c$ the left hand side exceeds the explicit term on the
+right by at least $c^{t-2}(U-c)/2$. This proves \eqref{eq:all}.
+Summing the degrees by H\"older gives \eqref{eq:ones}.
+\end{proof}
+
+\subsection{Arbitrary row weights}
+
+A bound on the vector of column sums controls the image of the
+all-one vector. To treat arbitrary weights, we apply the same
+bound to a nested sequence of sets of rows.
+
+\begin{corollary}\label{cor:operator}
+Under the assumptions of Theorem~\ref{thm:transfer}, let
+$1<p\le\infty$, $1\le q\le t-1$ and $1/p+1/p'=1$.
+The norm of $A^\top$ from $\ell^p_m$ to $\ell^q_n$ satisfies
+\begin{equation}\label{eq:op}
+ \norm{A^\top}_{p\to q}
+ \le m^{1/p'} n^{1/q-1/t}
+ \left(c+O\left(N^{-1}+\frac{N^d+N^{p'}}{m}\right)\right).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+It suffices by H\"older to take $q=t-1$,
+and by nonnegativity to consider nonnegative input vectors $v$.
+Reorder the rows so that $v_1\ge\cdots\ge v_m\ge v_{m+1}=0$.
+Applying \eqref{eq:all} to the first $i$ rows gives
+\[
+ \frac{\norm{A^\top\one_{[i]}}_{t-1}}{N^{1/(t-1)}}
+ \le (c+D/N)i+D\min\{i,\lceil N^d\rceil\}+DN
+\]
+with a fixed constant $D>0$, using \eqref{eq:trivial} and H\"older
+instead for $i\le N^d$. Multiply by $v_i-v_{i+1}$ and sum.
+By the triangle inequality,
+\[
+ \frac{\norm{A^\top v}_{t-1}}{N^{1/(t-1)}}
+ \le \sum_{i=1}^m v_i \left(c+D/N+
+  D\one_{i\le\lceil N^d\rceil}+DN\one_{i=1}\right).
+\]
+The sum of the $p'$th powers of the coefficients on the right is
+at most $m(c+D/N)^{p'}+O(N^d+N^{p'})$. H\"older and concavity of
+$u^{1/p'}$ on the positive axis now give \eqref{eq:op}.
+\end{proof}
+
+The restriction $q\le t-1$ has a simple motivation. At $q=t$ the
+matrix with $s-1$ full columns and all others zero has
+$\norm{A^\top\one}_t=m(s-1)^{1/t}$. This already prevents the same
+improvement at that endpoint. The leading term in \eqref{eq:op}
+applies when both $n$ and $m/n^{\max(d,p')/t}$ tend to infinity.
+
+\section{The polynomial bounds}\label{sec:poly}
+
+For $t=4$ the cubic in the introduction gives the required sign
+on the grid. Each time we increase $t$ and $s$ by one we must
+extend the grid by one while preserving coefficient positivity.
+The following two identities from \eqref{eq:gf} do the work.
+\begin{align}
+ C_{j+1}(u;x)&=(u-x-j)C_j(u;x)-jx C_{j-1}(u;x),\label{eq:rec}\\
+ (u)_r C_j(u-r;x)&=\sum_{i=0}^r\binom ri x^{r-i}C_{j+i}(u;x).
+ \label{eq:shift}
+\end{align}
+Here $C_{-1}=0$. The second identity follows by iterating
+$u C_j(u-1;x)=C_{j+1}(u;x)+x C_j(u;x)$.
+Thus if $F$ satisfies \eqref{eq:test} for $B$, then
+$(u)_r F(u-r)$ satisfies it for $B+r$ with the same $\lambda$
+and degree $d+r$. The new polynomial vanishes at $0,\ldots,r-1$,
+and the positive contributions in \eqref{eq:shift} cover every
+degree from $1$ to $d+r$.
+
+\subsection{A cubic and the main theorem}
+
+Take $x=L-\sqrt L$, so that the roots of
+$C_2(u;x)=u^2-(2x+1)u+x^2$ are $L$ and $z=(\sqrt L-1)^2$.
+The polynomial
+\[
+ (u-L)(u-z)^2
+ =C_2(u;x)(u-z)
+ =C_3(u;x)+(x+2-z)C_2(u;x)+2xC_1(u;x)
+\]
+satisfies \eqref{eq:test} with $B=L$ and $\lambda=x$.
+
+\begin{proof}[Proof of Theorems~\ref{thm:main} and~\ref{thm:graph}]
+Use \eqref{eq:shift} with $r=t-4$. Then $B=L+t-4=s-1$ and
+$d=t-1$. Theorem~\ref{thm:transfer} gives \eqref{eq:rect},
+and \eqref{eq:op} with $m=n$ and $p=q=2$ gives the required norm
+bound. The adjacency matrix of a $K_{t,s}$-free simple graph avoids
+the prescribed submatrix, since the zero diagonal forces disjoint
+label sets in an all-one submatrix. Since its Euclidean operator norm
+equals its spectral radius, this proves \eqref{eq:spec}.
+\end{proof}
+
+\subsection{The integer refinement}\label{sec:cubic}
+
+In the cubic we used a double root at $z=(\sqrt L-1)^2$. When
+$z$ lies strictly between two integers, we may place one root at
+each of them. The polynomial changes sign between the two roots,
+but no intersection size lies in that interval.
+
+Put $g=\lfloor(\sqrt L-1)^2\rfloor$ and let $\lambda_*(L)$ be the
+largest real root of
+\begin{equation}\label{eq:cubic}
+ u^3-(L+2g-2)u^2+g(g+2L-1)u-Lg(g+1)=0.
+\end{equation}
+This cubic is Kraaijevanger's \cite[Theorem~5.2]{Kra}.
+His result concerns the largest Poisson mean that can be reproduced
+on an integer grid. The connection gives both a candidate for
+our bound and a way to prove optimality within a specified class.
+
+For $1\le d\le B$, let $T_{B,d}$ be the largest $x$ for which a law
+on $\{0,\ldots,B\}$ matches the first $d$ moments of Poisson$(x)$,
+or equivalently its first $d$ factorial moments.
+This is the optimal threshold factor $R_{B,d}$ of order $d$ and
+degree $B$ in the theory of absolute monotonicity \cite{Kra,AH}.
+To see the equivalence, let $Q$ denote the probability generating
+function. Then $\Phi(v)=Q(1+v/x)$ has degree at most $B$, agrees
+with $e^v$ through order $d$ at zero and has all derivatives
+nonnegative at $-x$. Conversely, expanding $\Phi(x(z-1))$ in $z$
+recovers the law.
+
+\paragraph{A dual bound.}
+If $W$ has such a law at $x$, then for every $\lambda<x$,
+\[
+ \E C_j(W;\lambda)=(x-\lambda)^j>0 \qquad (0\le j\le d)
+\]
+by \eqref{eq:gf}. A nonzero polynomial of degree at most $d$
+with nonnegative Charlier coefficients at $\lambda$ therefore has
+positive expectation. It cannot be nonpositive on the grid.
+Consequently $T_{B,d}$ is a lower bound on the parameter of
+every test of degree at most $d$. To attain that bound in
+\eqref{eq:test} we need strict positivity in all positive degrees
+up to the degree of the test.
+
+\begin{proposition}[Integer refinement]\label{prop:cubic}
+For each integer $L\ge5$, the least $\lambda>0$ for which
+\eqref{eq:test} holds with $B=L$ and $d=3$ is the largest real
+root $\lambda_*(L)$ of \eqref{eq:cubic}. In fact,
+\[
+ T_{L,3}=\lambda_*(L)\le L-\sqrt L,
+\]
+with equality on the right precisely when $L$ is a square.
+For all fixed $t\ge4$ and $s\ge t+2$, taking $L=s-t+3$, the
+bounds \eqref{eq:rect}--\eqref{eq:ex} hold with
+$c=\lambda_*(L)^{1/t}$.
+\end{proposition}
+
+\begin{proof}
+The value of $T_{L,3}$ and its comparison with $L-\sqrt L$
+are due to Kraaijevanger \cite[Theorem~5.2(a),(b)]{Kra}.
+We give the sign argument that turns this value into a test for
+unequal row sizes. Put $g=\lfloor(\sqrt L-1)^2\rfloor$ and $r=L-g$, so
+$2\sqrt L-1\le r<2\sqrt L$. Set
+\[
+ F(u)=(u-L)(u-g)(u-g-1).
+\]
+This is nonpositive on the integer grid. If $W$ is Poisson of mean
+$x$, then $P(x)=\E F(W)$ is the cubic in \eqref{eq:cubic}, since
+$\E(W)_j=x^j$. The coefficient of $C_j(u;x)$ in $F(u)$ is
+$P^{(j)}(x)/j!$, as follows by taking expectations at mean $x+v$
+and comparing powers of $v$. Writing $y=x-g$ gives
+\[
+ P(g+y)=y^3-(r-2)y^2+3gy-gr .
+\]
+At the inflection point $y=(r-2)/3$ its value is
+$-2g-2(r-2)^3/27<0$. Hence there is exactly one root to its right,
+and both the first and second derivatives are positive at this
+root $x=\lambda_*$. This proves \eqref{eq:test}.
+
+Put $x_0=L-\sqrt L$ and $z=(\sqrt L-1)^2$ as before.
+Since $z<x_0<L$, there is a unique probability measure of mean
+$x_0$ supported on $\{z,L\}$, with both masses positive. It agrees with
+Poisson$(x_0)$ through degree three. Indeed, divide a cubic by
+$C_2(u;x_0)$. The linear remainder has the same expectation
+under both laws. The product of $C_2$ and the linear quotient
+vanishes at both nodes and has Poisson expectation zero by
+orthogonality. The mass at $z$ is $(L-x_0)/(L-z)$, so
+\[
+ P(x_0)=\sqrt L\,(z-g)(g+1-z).
+\]
+Since $x_0-g=r-\sqrt L>(r-2)/3$, this proves the comparison.
+Equality holds exactly when $z$ is an integer, equivalently
+when $L$ is a square. In that case the two nodes are integers
+and the law itself proves optimality. In the nonsquare case the
+corresponding law on $\{g,g+1,L\}$ is given in
+\cite[Theorem~5.2(b)]{Kra}. The dual bound applies in either case.
+
+Finally, \eqref{eq:shift} with shift $t-4$ lifts the cubic to degree
+$t-1$ and grid endpoint $s-1$. The proof of
+Theorems~\ref{thm:main} and~\ref{thm:graph} now gives all three
+estimates with the refined coefficient.
+\end{proof}
+
+Table~\ref{tab:cubic} illustrates the gain. Kraaijevanger's
+identity $T_{B,4}=T_{B-1,3}$ \cite[Theorem~5.2(c)]{Kra}
+shows that the shifted cubic is optimal among tests of degree at
+most $t-1$ for $t=5$ as well as for $t=4$. The same holds for
+every $t\ge4$ when $s=t+2$, by $T_{d+2,d}=T_{5,3}$ for $d\ge3$
+\cite[Theorem~5.3(a)]{Kra}. For larger gaps a degree-five test
+can do better.
+
+\begin{table}[htb]
+\centering
+\caption{Coefficients of $n^{7/4}$ for $z(n,n;4,s)$, rounded
+to six decimal places. Here $L=s-1$. The last column is computed from
+\eqref{eq:cubic}. Compare \cite[Table~5.5]{Kra}.}\label{tab:cubic}
+\smallskip
+\begin{tabular}{crrr}
+\toprule
+$s$ & F\"uredi & Double root & Integer roots\\
+ & $(s-3)^{1/4}$ & $(L-\sqrt L)^{1/4}$ & $\lambda_*(L)^{1/4}$\\
+\midrule
+6 &1.316074&1.289383&1.275961\\
+7 &1.414214&1.372691&1.369576\\
+8 &1.495349&1.444536&1.439002\\
+9 &1.565085&1.508015&1.503296\\
+10&1.626577&1.565085&1.565085\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Higher degrees and other aspect ratios}\label{sec:higher}
+
+To go beyond the cubic, we use the extremal polynomial of
+McEliece, Rodemich, Rumsey and Welch \cite{MRRW} and
+Levenshtein \cite{Lev} in the spectral form of Barg and Nogin
+\cite[Theorem~2 and Remark~2]{BN}. We choose the Charlier mean
+so that the largest zero lands on a prescribed integer. We then
+check the strict coefficient signs needed in Lemma~\ref{lem:sets}.
+
+For $h\ge1$, let $R_h(x)$ be the largest eigenvalue of the
+symmetric tridiagonal matrix $J_h(x)$ indexed by $0,\ldots,h-1$ with
+\[
+ J_{j,j}=x+j,\qquad J_{j,j+1}=J_{j+1,j}=\sqrt{(j+1)x}.
+\]
+By \eqref{eq:rec}, its characteristic polynomial is $C_h(u;x)$.
+For $x>0$ the top eigenvector can be chosen strictly positive.
+The Rayleigh quotient then shows that $R_h$ is strictly increasing
+from $h-1$ to infinity as $x$ runs from zero to infinity.
+
+\begin{theorem}\label{thm:roots}
+Fix integers $t\ge3$, $s\ge3$, $2\le d\le s-1$ and
+$1\le h\le\lfloor(d+1)/2\rfloor$. Let $\lambda$ be the unique
+positive mean for which the largest zero $R_h(\lambda)$ of
+$C_h(\,\cdot\,;\lambda)$ satisfies
+\begin{equation}\label{eq:root}
+ R_h(\lambda)=s-d+2h-2 .
+\end{equation}
+There is a degree-$d$ polynomial satisfying \eqref{eq:test}
+with $B=s-1$ at this mean. In particular, every $m$ by $n$
+zero-one matrix avoiding an all-one $t$ by $s$ submatrix satisfies
+\eqref{eq:all}, \eqref{eq:ones} and \eqref{eq:op} with
+$c=\lambda^{1/t}$ and $N=n^{1/t}$, for $1<p\le\infty$ and
+$1\le q\le t-1$ in the operator bound.
+\end{theorem}
+
+\begin{proof}
+Write $R=R_h(\lambda)$, $C_j=C_j(\,\cdot\,;\lambda)$ and
+$Q(u)=C_h(u)/(u-R)$. The right hand side of \eqref{eq:root}
+is at least $2h-1$, so the solution exists. The test before shifting is
+\[
+ (u-R)Q(u)^2=C_h(u)Q(u).
+\]
+It is nonpositive on $[0,R]$. The coefficients of $Q$ in
+$C_0,\ldots,C_{h-1}$ are positive. To see this, use
+\eqref{eq:rec} to represent
+multiplication by $u$ modulo $C_h$ in the orthonormal basis
+$C_j/\sqrt{j!\lambda^j}$ by $J_h(\lambda)$. Since $(u-R)Q=C_h$, the coefficient
+vector of $Q$ in this basis is a top eigenvector. Its last entry
+is positive, so every entry is positive.
+
+Products of Charlier polynomials have nonnegative coefficients in this
+basis, by comparison of coefficients in
+\[
+ G_\lambda(u,z)G_\lambda(u,w)
+    =e^{\lambda zw}G_\lambda(u,z+w+zw).
+\]
+In fact $C_h C_{h-1}$ has strictly positive coefficients in degrees
+$1$ through $2h-1$. Taking $(zw)^i$ from the exponential, for
+$0\le i\le h-1$, supplies every degree in
+$[h-i,2h-1-2i]$ from the other factor. These intervals cover the
+stated range. Orthogonality gives zero constant term for $C_hQ$.
+Now apply \eqref{eq:shift} with $r=d-2h+1$, so that $R+r=s-1$.
+\end{proof}
+
+Before the shift this parameter is the Laguerre upper bound for
+$T_{R,2h-1}$ in \cite[Theorem~1.1]{AH}. The identity \eqref{eq:gf} gives
+$C_h(R;x)=h!L_h^{(R-h)}(x)$ in the usual Laguerre notation.
+The first eigenvalue to reach $R$ as $x$ increases from zero is
+the largest one, so $\lambda$ is the smallest positive Laguerre zero.
+For the matrix bound we need the additional coefficient signs proved above.
+
+For $h=1$ one gets $\lambda=s-d$. This is the leading term in the
+rectangular estimate of \cite[Theorem~2]{Nik} with parameter $d-1$,
+in the present orientation. For $h=2$ it becomes
+\[
+ \lambda=s-d+2-\sqrt{s-d+2}.
+\]
+Thus for $3\le d\le s-3$ as $n,m/n^{d/t}\to\infty$ we improve
+the leading coefficient for this choice of parameter. Other choices
+can be stronger in more unbalanced rectangles. The square bound uses
+$d=t-1$, where the error in \eqref{eq:ones} is of relative order
+$n^{-1/t}$. One should not use $d\ge t$ to infer a smaller leading
+term for square matrices.
+
+\paragraph{Example in degree five.}
+For $K_{6,9}$, Kraaijevanger's nodes $1,2,4,5,8$ and his
+quintic for $T_{8,5}$ \cite[Theorem~5.3(b)]{Kra} give
+\begin{align*}
+ F(u)&=(u-8)(u-1)(u-2)(u-4)(u-5),\\
+ P(x)&=x^5-10x^4+50x^3-160x^2+320x-320.
+\end{align*}
+Here $P(x)$ is the expectation of $F$ at Poisson mean $x$.
+The extra check is that $P^{(j)}(x)/j!$ is strictly positive
+for $1\le j\le5$ at $x=T_{8,5}$. One can check this with small
+rational numbers. In powers of $y=x-3$ we have
+\[
+ P(3+y)=y^5+5y^4+20y^3+20y^2+35y-17.
+\]
+Thus the positive root lies above $3$ and all five required
+derivatives are positive there. Direct substitution places the
+root in $(3.373345230669,3.373345230670)$. The shifted cubic
+uses the larger value $T_{6,3}>3.518392$ under the sixth root.
+
+The next grid has the same four interior nodes. Replacing $8$
+by $9$ in $F$ gives the Poisson expectation $P_9$ with
+\[
+ P_9(4+y)=y^5+9y^4+40y^3+76y^2+72y-8.
+\]
+The identical sign argument works at its root $T_{9,5}>4$
+\cite[Theorem~5.3(c)]{Kra}.
+
+The dual bound proves optimality through degree five. In fact,
+$T_{d+3,d}=T_{8,5}$ and $T_{d+4,d}=T_{9,5}$ for all $d\ge5$
+by \cite[Theorem~5.3(b),(c)]{Kra}. Shifting the corresponding
+quintic by $t-6$ therefore gives an optimal test of degree at most
+$t-1$ for every $t\ge6$ with $s=t+3$ or $s=t+4$.
+
+\section{Size of the improvement and limits of the method}\label{sec:range}
+
+How much can we gain by varying the degree? For square matrices
+take $d=t-1$ in Theorem~\ref{thm:roots} and
+write $\lambda_h$ for the solution of
+\[
+ R_h(\lambda_h)=a+2h-2,\qquad a=s-t+1.
+\]
+For fixed $h$ let $\gamma_h$ denote the largest eigenvalue of the
+$h$ by $h$ tridiagonal matrix with zero diagonal and off-diagonal
+entries $\sqrt1,\ldots,\sqrt{h-1}$. As $a\to\infty$,
+\begin{equation}\label{eq:fixedh}
+ \lambda_h=a-\gamma_h\sqrt a+O_h(1).
+\end{equation}
+The diagonal perturbation has norm $h-1$, so Weyl's inequality gives
+$R_h(x)=x+\gamma_h\sqrt x+O_h(1)$, and solving first to order
+$O_h(\sqrt a)$ and substituting back proves the claim.
+For instance $\gamma_2=1$ and $\gamma_3=\sqrt3$.
+The saving in \eqref{eq:fixedh} is of order $\sqrt a$ for
+each fixed $h\ge2$. Letting $h$ grow gives a larger gain.
+
+\begin{corollary}\label{cor:half}
+There is an absolute constant $C$ with the following property.
+For all integers $a\ge2$ and $t\ge\max\{3,a\}$, set $s=t+a-1$.
+There is a positive $\lambda\le a/2+C a^{1/3}$ such that the
+square matrix bound \eqref{eq:rect} with $m=n$, the spectral
+bound \eqref{eq:spec} and the edge bound \eqref{eq:ex} hold
+with $c=\lambda^{1/t}$ as $n\to\infty$ for fixed $t,s$.
+\end{corollary}
+
+\begin{proof}
+Take $h=\lfloor a/2\rfloor$, so that $2h\le t$. Apply
+Theorem~\ref{thm:roots} with $d=t-1$ and use the same norm
+argument as for Theorem~\ref{thm:graph}. It remains to bound
+$\lambda_h$. Following the test-vector method of Barg and Nogin
+\cite[Lemma~2]{BN}, we show that uniformly for $0\le x\le4h$,
+\[
+ R_h(x)=x+h+2\sqrt{xh}+O(h^{1/3}).
+\]
+Row sums give the upper bound. For the lower bound, on the last
+$\ell=\lceil h^{1/3}\rceil$ coordinates use a vector proportional
+to $\sin(\pi j/(\ell+1))$ for $1\le j\le\ell$. The diagonal is
+at least $x+h-\ell$ and the off-diagonals are at least
+$\sqrt{x(h-\ell)}$ there. This gives the lower bound
+\[
+ x+h-\ell+2\sqrt{x(h-\ell)}\cos(\pi/(\ell+1)).
+\]
+The loss in this Rayleigh lower bound is $O(\ell+h/\ell^2)$.
+Since $\lambda_h\le R_h(\lambda_h)=a+2h-2\le4h$, the estimate
+applies at $x=\lambda_h$. The lower bound on $R_h$ gives the
+required upper bound on $\lambda_h$. Together the bounds yield
+$(\sqrt{\lambda_h}+\sqrt h)^2=4h+O(h^{1/3})$ and
+$\lambda_h=h+O(h^{1/3})$.
+\end{proof}
+
+These comparisons concern the coefficients for fixed forbidden graphs,
+taking the graph order to infinity first. The constants in the errors
+of Theorems~\ref{thm:main}--\ref{thm:graph} and~\ref{thm:transfer} are not asserted
+to be uniform in $s,t$. In particular Corollary~\ref{cor:half}
+halves the quantity inside a growing root, up to lower-order terms.
+
+\subsection*{When can the leading coefficient improve?}
+
+The obstruction comes from distributions on the allowed
+intersection sizes. By Kraaijevanger's Theorems~2.1 and~5.1
+\cite{Kra}, we have
+\[
+ T_{B,d}\le B-d+1,
+ \qquad\text{with equality exactly when }d\le2
+ \text{ or }d\ge B-1.
+\]
+Together with the strict positivity proved for the shifted cubic,
+this characterizes the range of improvement.
+
+\begin{proposition}\label{prop:limit}
+For integers $s\ge t\ge3$, there exists a test \eqref{eq:test}
+with $B=s-1$, degree at most $t-1$ and $\lambda<s-t+1$
+if and only if $t\ge4$ and $s\ge t+2$.
+\end{proposition}
+
+\begin{proof}
+The shifted cubic proves sufficiency. In the remaining cases
+$T_{s-1,t-1}=s-t+1$, so the dual bound proves necessity.
+We describe the obstructing laws explicitly, using the optimal
+polynomials in \cite[Theorem~5.1]{Kra}.
+
+For $t=3$, put mass $1/(s-1)$ at zero and the rest at $s-1$.
+The first two factorial moments are $s-2$ and $(s-2)^2$.
+For $s=t$ use the probability generating function
+$\sum_{j=0}^{t-1}(z-1)^j/j!$. Its coefficient at $z^i$ is
+$(i!)^{-1}\sum_{j=0}^{t-1-i}(-1)^j/j!\ge0$, and its derivatives
+through order $t-1$ at one agree with those of $e^{z-1}$.
+For $s=t+1$ use
+\[
+ H(z)=\sum_{j=0}^{t-1}\frac{2^j(z-1)^j}{j!}
+                   +\frac{2^{t-1}(z-1)^t}{t!}.
+\]
+Here $H(1)=1$ and the factorial moments through order $t-1$ are
+those of Poisson$(2)$. For $0\le i\le t$ put $k=t-i$. The coefficient
+of $z^i$ divided by $2^i/i!$ is
+\[
+ \sum_{j=0}^{k-1}\frac{(-2)^j}{j!}
+              +\frac{(-2)^k}{2k!}.
+\]
+For $k=0,\ldots,5$ these values are $1/2,0,0,1/3,0,1/5$.
+For $k\ge6$ the expression averages two successive partial sums
+of the exponential series, both positive by pairing terms after
+the positive partial sum through degree five. In each case the
+support lies in $\{0,\ldots,s-1\}$, so the dual observation proves
+the assertion.
+\end{proof}
+
+The obstruction in Proposition~\ref{prop:limit} is local. The distributions just constructed need not
+come from actual matrices. It remains possible that compatibility of the
+intersection distributions for different choices of the $t-2$ rows
+gives further restrictions. Even for $K_{4,7}$, where the cubic is
+optimal in the stated class, the sharp extremal coefficient remains
+undetermined by our argument.
+
+\section*{Verification and disclosure}
+The Lean supplement proves the leading terms of all three bounds
+in \eqref{eq:rect}--\eqref{eq:ex} and their integer refinement, for every
+pair of integers in the stated range. More precisely, for each
+$C>c$ it proves \eqref{eq:rect} with coefficient $C$ and no error
+term once $n$ and $m/n^{1-1/t}$ are sufficiently large, and
+\eqref{eq:spec} and \eqref{eq:ex} with coefficients $C$ and $C/2$
+for sufficiently large $n$. The formal proof uses trimming and a
+separate eigenvector argument. The quantitative error terms, the
+general operator estimate, the optimality claims and the
+higher-degree results rely on the proofs above.
+
+The accompanying script reproduces the numerical comparisons and
+checks the polynomial examples, including both degree-five root
+brackets, with rational arithmetic.
+
+\medskip
+\noindent The author used AI in the research, Lean formalization, verification and writing of this work.
+
+\begin{thebibliography}{99}
+\bibitem{AVZ}
+E.~Agrell, A.~Vardy and K.~Zeger,
+\doi{10.1109/18.887851}{Upper bounds for constant-weight codes},
+\emph{IEEE Trans. Inform. Theory} \textbf{46} (2000), 2373--2395.
+
+\bibitem{AH}
+R.~Ait-Haddou, \doi{10.1007/s10915-021-01582-0}{Computation of optimal
+linear strong stability preserving methods \mbox{via} adaptive spectral
+transformations of Poisson--Charlier measures},
+\emph{J. Sci. Comput.} \textbf{88} (2021), article 66.
+
+\bibitem{ARS}
+N.~Alon, L.~R\'onyai and T.~Szab\'o,
+\doi{10.1006/jctb.1999.1906}{Norm-graphs: variations and applications},
+\emph{J. Combin. Theory Ser.~B} \textbf{76} (1999), 280--290.
+
+\bibitem{BG}
+L.~Babai and B.~Guiduli,
+\doi{10.37236/212}{Spectral extrema for graphs: the Zarankiewicz problem},
+\emph{Electron. J. Combin.} \textbf{16} (2009), R123.
+
+\bibitem{BN}
+A.~Barg and D.~Yu.~Nogin,
+\doi{10.1134/S0032946006020025}{Spectral approach to linear programming
+bounds on codes}, \emph{Probl. Inf. Transm.} \textbf{42} (2006), 77--89.
+
+\bibitem{Del}
+P.~Delsarte, \href{https://users.wpi.edu/~martin/RESEARCH/philips.pdf}{An algebraic approach to the association schemes of coding theory},
+\emph{Philips Res. Rep. Suppl.} \textbf{10} (1973), 1--97.
+
+\bibitem{Fur}
+Z.~F\"uredi, \doi{10.1017/S0963548300001814}{An upper bound on
+Zarankiewicz' problem}, \emph{Combin. Probab. Comput.} \textbf{5}
+(1996), 29--33.
+
+\bibitem{FS}
+Z.~F\"uredi and M.~Simonovits,
+\doi{10.1007/978-3-642-39286-3_7}{The history of degenerate
+(bipartite) extremal graph problems}, in \emph{Erd\H{o}s Centennial},
+Bolyai Society Mathematical Studies \textbf{25}, Springer, 2013, 169--264.
+
+\bibitem{KST}
+T.~K\H{o}v\'ari, V.~T.~S\'os and P.~Tur\'an,
+\doi{10.4064/cm-3-1-50-57}{On a problem of K.~Zarankiewicz},
+\emph{Colloq. Math.} \textbf{3} (1954), 50--57.
+
+\bibitem{Kra}
+J.~F.~B.~M.~Kraaijevanger,
+\doi{10.1007/BF01389477}{Absolute monotonicity of polynomials
+occurring in the numerical solution of initial value problems},
+\emph{Numer. Math.} \textbf{48} (1986), 303--322.
+
+\bibitem{Lev}
+V.~I.~Levenshtein, Universal bounds for codes and designs,
+in V.~S.~Pless and W.~C.~Huffman (eds.),
+\emph{Handbook of Coding Theory}, vol.~I, Elsevier, 1998, 499--648.
+
+\bibitem{MRRW}
+R.~J.~McEliece, E.~R.~Rodemich, H.~Rumsey, Jr. and L.~R.~Welch,
+\doi{10.1109/TIT.1977.1055688}{New upper bounds on the rate of a code
+via the Delsarte--MacWilliams inequalities},
+\emph{IEEE Trans. Inform. Theory} \textbf{23} (1977), 157--166.
+
+\bibitem{Mub}
+D.~Mubayi, Sharper Zarankiewicz and diagonal bipartite Ramsey bounds,
+preprint, \href{https://arxiv.org/abs/2609.32937}{\mbox{arXiv:2609.32937}}, 2026.
+
+\bibitem{Nik}
+V.~Nikiforov, \doi{10.1016/j.laa.2009.10.040}{A contribution to
+the Zarankiewicz problem}, \emph{Linear Algebra Appl.} \textbf{432}
+(2010), 1405--1411.
+
+\bibitem{Per}
+Y.~Person, Another proof that the two color bipartite Ramsey number
+is $O(2^t)$, \href{https://arxiv.org/abs/2609.40288}{\mbox{arXiv:2609.40288}},
+2026.
+\end{thebibliography}
+\end{document}

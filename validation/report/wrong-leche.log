@@ -1,0 +1,4 @@
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 0.2s
+con-leche: stats: check pool: 0.250s wall, 64 workers, 6662 records, busy 6.796s (42.3%); tail 0.007s after the last start, 43 busy then, 0.128s worker-time in it (27.4%)
+con-leche: stats: peak RSS 0.23 GiB
+con-leche: invalid: type mismatch in theorem Zara.choose_step [at theorem Zara.choose_step, fold position 6661] (--verified) t=0.3s
