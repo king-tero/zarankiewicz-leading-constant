@@ -1,8 +1,8 @@
 # Improving the leading constant in the Zarankiewicz problem
 
-Bernardo Quintero · [bernardo.quintero@gmail.com](mailto:bernardo.quintero@gmail.com)
+Bernardo Quintero
 
-[Article and supplement](charlier-with-supplement.pdf) · [Article](charlier.pdf) · [Guide to the Lean proof](supplement.pdf) · [Español](LEEME.md)
+[Article and supplement](charlier-with-supplement.pdf) · [Article](charlier.pdf) · [Guide to the Lean proof](supplement.pdf)
 
 How dense can a zero-one matrix be if every $t$ rows have fewer than $s$ ones in common? For fixed $t\ge 4$ and $s\ge t+2$, the paper rules out asymptotic equality in [Füredi's bound](https://doi.org/10.1017/S0963548300001814) for square matrices. Writing $L=s-t+3$, we prove
 
